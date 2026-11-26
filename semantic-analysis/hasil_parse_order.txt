@@ -125,7 +125,7 @@ module [1:0]
                   attribute: identifier [23:30]
                 right: identifier [23:38]
       function_definition [25:4]
-        name: identifier [25:8]
+        name: identifier [25:8]S
         parameters: parameters [25:22]
           identifier [25:23]
           typed_parameter [25:29]
