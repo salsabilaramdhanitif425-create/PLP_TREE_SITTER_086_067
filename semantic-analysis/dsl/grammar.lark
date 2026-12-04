@@ -1,16 +1,23 @@
+start: _NL* (check_statement _NL*)+
 
-start: (_NL | rule _NL*)+
+check_statement: "CHECK" "FUNCTION" qualified_name _NL requirement+ "END"
 
-rule: "CHECK" rule_kind qualified_name ":" TYPE
+?requirement: parameter_rule
+            | operator_rule
+            | argument_rule
+            | variable_rule
+            | return_rule
 
-?rule_kind: "PARAMETER" -> parameter
-          | "ARGUMENT"  -> argument
-          | "RETURN"    -> return_rule
+parameter_rule: "REQUIRE" "PARAMETER" NAME "TYPE" TYPE _NL
+operator_rule: "REQUIRE" "OPERATOR" OPERATOR _NL
+argument_rule: "REQUIRE" "ARGUMENT" NAME "TYPE" TYPE _NL
+variable_rule: "REQUIRE" "VARIABLE" NAME "TYPE" TYPE _NL
+return_rule: "REQUIRE" "RETURN" "TYPE" TYPE _NL
 
 qualified_name: NAME ("." NAME)*
 
-TYPE: "int" | "float"
-
+TYPE.2: "int" | "float"
+OPERATOR: "*" | "+" | "-" | "/"
 NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
 
 _NL: /\r?\n/

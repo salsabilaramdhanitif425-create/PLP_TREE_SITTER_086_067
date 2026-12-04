@@ -1,11 +1,10 @@
-
 from pathlib import Path
 from lark import Lark
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 grammar_path = BASE_DIR / "dsl" / "grammar.lark"
-rules_path = BASE_DIR / "rules" / "numeric_check.dsl"
+rules_path = BASE_DIR / "rules" / "assignment.dsl"
 
 parser = Lark.open(
     str(grammar_path),
